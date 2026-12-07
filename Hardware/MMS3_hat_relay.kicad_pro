@@ -50,7 +50,23 @@
         "silk_text_thickness": 0.1,
         "silk_text_upright": false,
         "zones": {
-          "min_clearance": 0.2
+          "border_display_style": 2,
+          "border_hatch_pitch": 0.5,
+          "corner_radius": 0.0,
+          "corner_smoothing": 0,
+          "fill_mode": 0,
+          "hatch_gap": 1.5,
+          "hatch_orientation": 0.0,
+          "hatch_smoothing_level": 0,
+          "hatch_smoothing_value": 0.1,
+          "hatch_thickness": 1.0,
+          "min_clearance": 0.2,
+          "min_island_area": 10.0,
+          "min_thickness": 0.25,
+          "pad_connection": 1,
+          "remove_islands": 0,
+          "thermal_relief_gap": 0.5,
+          "thermal_relief_spoke_width": 0.5
         }
       },
       "diff_pair_dimensions": [
@@ -162,6 +178,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -173,6 +190,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -184,6 +202,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -469,6 +488,7 @@
       "pin_to_pin": "error",
       "power_pin_not_driven": "error",
       "same_local_global_label": "warning",
+      "same_local_global_power": "warning",
       "similar_label_and_power": "warning",
       "similar_labels": "warning",
       "similar_power": "warning",
@@ -604,14 +624,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
+    "net_colors": {},
     "netclass_assignments": {
-      "+5V": [
-        "make_it_fast_net"
-      ],
-      "/Power Connector/VIN_BRD": [
-        "50V"
-      ],
       "/Relay 1/COM": [
         "230V"
       ],
@@ -656,117 +670,6 @@
       ],
       "/Relay 5/NO": [
         "230V"
-      ],
-      "/S1": [
-        "make_it_fast_net"
-      ],
-      "/S2": [
-        "make_it_fast_net"
-      ],
-      "/S3": [
-        "make_it_fast_net"
-      ],
-      "/S4": [
-        "make_it_fast_net"
-      ],
-      "/S5": [
-        "make_it_fast_net"
-      ],
-      "BRD_VIN": [
-        "50V "
-      ],
-      "GND": [
-        "make_it_fast_net"
-      ],
-      "Net-(D10-Pad1)": [
-        "make_it_fast_net"
-      ],
-      "Net-(D11-Pad1)": [
-        "make_it_fast_net"
-      ],
-      "Net-(D12-Pad1)": [
-        "make_it_fast_net"
-      ],
-      "Net-(D13-Pad1)": [
-        "make_it_fast_net"
-      ],
-      "Net-(D4-K)": [
-        "50V "
-      ],
-      "Net-(D9-Pad1)": [
-        "make_it_fast_net"
-      ],
-      "Net-(J8-Pin_1)": [
-        "50V "
-      ],
-      "Net-(Q12-B)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q12-C)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q13-B)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q13-C)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q14-B)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q14-C)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q15-B)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q15-C)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q16-B)": [
-        "make_it_fast_net"
-      ],
-      "Net-(Q16-C)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R15-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R17-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R18-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R19-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R21-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R22-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R24-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R25-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R27-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "Net-(R28-Pad2)": [
-        "make_it_fast_net"
-      ],
-      "U_reg": [
-        "50V "
-      ],
-      "VIN_CHAINBUS": [
-        "50V"
-      ],
-      "Vin": [
-        "50V "
       ]
     },
     "netclass_patterns": [
@@ -1230,7 +1133,7 @@
         "uuid": "6596548a-44e0-46d8-8624-fd71cf4a3e17"
       }
     ],
-    "used_designators": "J11-15,CN1-5,RELAY1-5",
+    "used_designators": "CN1-5,J11-15,RELAY1-5",
     "variants": []
   },
   "sheets": [

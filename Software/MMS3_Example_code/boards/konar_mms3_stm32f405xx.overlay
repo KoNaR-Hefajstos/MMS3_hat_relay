@@ -1,0 +1,91 @@
+/* SPDX-License-Identifier: MIT */
+/*
+ * MMS3 Hat Relay in chainbus slot 0.
+ *
+ * The CH32V003 on the HAT runs firmware that behaves like a TCA9555 / PCA9555
+ * GPIO expander (I2C address 0x32), so the stock Zephyr "nxp,pca9555" driver is used.
+ *
+ * Expander pin -> CH32 pin -> relay:
+ *   0 -> PC3 -> K2 (CN2)
+ *   1 -> PC4 -> K3 (CN3)
+ *   2 -> PC5 -> K4 (CN4)
+ *   3 -> PC6 -> K5 (CN5)
+ *   4 -> PC7 -> K1 (CN1)
+ */
+chainbus_i2c: &i2c2 {};
+chainbus_spi: &spi3 {};
+chainbus_usart: &usart3 {};
+
+/ {
+    aliases {
+        relay1 = &hat0_relay1;
+        relay2 = &hat0_relay2;
+        relay3 = &hat0_relay3;
+        relay4 = &hat0_relay4;
+        relay5 = &hat0_relay5;
+    };
+
+    chainbus0: chainbus {
+        compatible = "konar,mms-chainbus";
+        status = "okay";
+
+        cs-gpios = <&gpioc 9 GPIO_ACTIVE_LOW>,  /* Slot 0 */
+                   <&gpiob 5 GPIO_ACTIVE_LOW>,  /* Slot 1 */
+                   <&gpioa 7 GPIO_ACTIVE_LOW>,  /* Slot 2 */
+                   <&gpioa 6 GPIO_ACTIVE_LOW>,  /* Slot 3 */
+                   <&gpioa 5 GPIO_ACTIVE_LOW>,  /* Slot 4 */
+                   <&gpioc 6 GPIO_ACTIVE_LOW>,  /* Slot 5 */
+                   <&gpioc 7 GPIO_ACTIVE_LOW>,  /* Slot 6 */
+                   <&gpioc 8 GPIO_ACTIVE_LOW>;  /* Slot 7 */
+
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        hat_relay: hat@0 {
+            compatible = "konar,mms-hat";
+            reg = <0>;  /* change to the slot the relay HAT is plugged into */
+            label = "Relay HAT";
+
+            slot0_i2c: i2c-bridge {
+                compatible = "konar,mms-hat-i2c-bridge";
+                i2c-bus = <&chainbus_i2c>;
+                #address-cells = <1>;
+                #size-cells = <0>;
+
+                /* CH32V003 emulating a TCA9555 */
+                relay_expander: gpio@32 {
+                    compatible = "nxp,pca9555";
+                    reg = <0x32>;
+                    gpio-controller;
+                    #gpio-cells = <2>;
+                    ngpios = <16>;
+                    status = "okay";
+                };
+            };
+
+            relays {
+                compatible = "gpio-leds";
+                hat0_relay1: relay_1 {
+                    label = "K1 (CN1)";
+                    gpios = <&relay_expander 4 GPIO_ACTIVE_HIGH>;
+                };
+                hat0_relay2: relay_2 {
+                    label = "K2 (CN2)";
+                    gpios = <&relay_expander 0 GPIO_ACTIVE_HIGH>;
+                };
+                hat0_relay3: relay_3 {
+                    label = "K3 (CN3)";
+                    gpios = <&relay_expander 1 GPIO_ACTIVE_HIGH>;
+                };
+                hat0_relay4: relay_4 {
+                    label = "K4 (CN4)";
+                    gpios = <&relay_expander 2 GPIO_ACTIVE_HIGH>;
+                };
+                hat0_relay5: relay_5 {
+                    label = "K5 (CN5)";
+                    gpios = <&relay_expander 3 GPIO_ACTIVE_HIGH>;
+                };
+            };
+        };
+    };
+};
